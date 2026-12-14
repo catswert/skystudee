@@ -1,0 +1,186 @@
+{
+  "format": "StudyCardsDeck",
+  "version": 1,
+  "deckId": "ap_psych:unit_5_physical_health",
+  "name": "Unit 5 — AP Psychology — Physical Health",
+  "classCatalogId": "ap_psychology",
+  "className": "AP Psychology",
+  "unitName": "Unit 5",
+  "cards": [
+    {
+      "id": "health_psychology",
+      "front": "Health Psychology",
+      "back": "Study of how psychological, behavioral, and cultural factors affect physical health and illness"
+    },
+    {
+      "id": "stress",
+      "front": "Stress",
+      "back": "The body and mind’s physical, emotional, and mental response to challenges or demands"
+    },
+    {
+      "id": "hypertension",
+      "front": "Hypertension",
+      "back": "High blood pressure; one physical problem that chronic stress can cause"
+    },
+    {
+      "id": "immune_suppression",
+      "front": "Immune Suppression",
+      "back": "A weakened immune system, one physical effect of stress"
+    },
+    {
+      "id": "stressors",
+      "front": "Stressors",
+      "back": "Events or conditions that trigger stress by challenging our ability to cope"
+    },
+    {
+      "id": "eustress",
+      "front": "Eustress",
+      "back": "Positive, motivating stress that boosts performance and well-being, like prepping for AP exams"
+    },
+    {
+      "id": "distress_debilitating_stress",
+      "front": "Distress (Debilitating Stress)",
+      "back": "Negative stress that lowers motivation, impairs performance, and harms emotional and physical health"
+    },
+    {
+      "id": "daily_hassles",
+      "front": "Daily Hassles",
+      "back": "Minor, regular irritations, like a stressful daily commute in heavy traffic"
+    },
+    {
+      "id": "significant_life_changes",
+      "front": "Significant Life Changes",
+      "back": "Major events requiring adaptation, like moving to a new city for a job"
+    },
+    {
+      "id": "catastrophes",
+      "front": "Catastrophes",
+      "back": "Unpredictable, large-scale events causing widespread stress, like a devastating hurricane"
+    },
+    {
+      "id": "adverse_childhood_experiences_aces",
+      "front": "Adverse Childhood Experiences (ACEs)",
+      "back": "Stressful or traumatic childhood events with lasting effects on health and well-being"
+    },
+    {
+      "id": "general_adaptation_syndrome_gas",
+      "front": "General Adaptation Syndrome (GAS)",
+      "back": "Hans Selye’s three-stage response to prolonged stress: alarm, resistance, exhaustion"
+    },
+    {
+      "id": "alarm_reaction_phase",
+      "front": "Alarm Reaction Phase",
+      "back": "GAS stage 1: sudden fight-or-flight activation as stress hormones surge"
+    },
+    {
+      "id": "resistance_phase",
+      "front": "Resistance Phase",
+      "back": "GAS stage 2: the body adapts to ongoing stress, staying aroused with elevated hormones"
+    },
+    {
+      "id": "exhaustion_phase",
+      "front": "Exhaustion Phase",
+      "back": "GAS stage 3: resources depleted, stress tolerance drops, and illness risk is highest"
+    },
+    {
+      "id": "fight_flight_freeze_response",
+      "front": "Fight-Flight-Freeze Response",
+      "back": "Automatic reaction to threat that readies the body to fight, flee, or freeze"
+    },
+    {
+      "id": "tend_and_befriend_theory",
+      "front": "Tend-and-Befriend Theory",
+      "back": "Responding to stress by protecting offspring and seeking social support; seen mostly in women"
+    },
+    {
+      "id": "problem_focused_coping",
+      "front": "Problem-Focused Coping",
+      "back": "Reducing stress by directly tackling its source, like making a study schedule"
+    },
+    {
+      "id": "emotion_focused_coping",
+      "front": "Emotion-Focused Coping",
+      "back": "Managing your emotional reaction to stress rather than changing the situation"
+    },
+    {
+      "id": "positive_psychology",
+      "front": "Positive Psychology",
+      "back": "Scientific study of human flourishing, helping individuals and communities thrive"
+    },
+    {
+      "id": "subjective_well_being",
+      "front": "Subjective Well-Being",
+      "back": "Self-perceived happiness or satisfaction with life"
+    },
+    {
+      "id": "posttraumatic_growth",
+      "front": "Posttraumatic Growth",
+      "back": "Positive psychological change after struggling with highly challenging life circumstances"
+    },
+    {
+      "id": "positive_emotions",
+      "front": "Positive Emotions",
+      "back": "Feelings like joy, gratitude, hope, awe, and love that foster well-being"
+    },
+    {
+      "id": "gratitude",
+      "front": "Gratitude",
+      "back": "Appreciating what is valuable and meaningful to you, which boosts well-being and relationships"
+    },
+    {
+      "id": "resilience",
+      "front": "Resilience",
+      "back": "Ability to adapt and recover quickly from difficulty while staying psychologically well"
+    },
+    {
+      "id": "grit",
+      "front": "Grit",
+      "back": "Passion and perseverance toward long-term goals (Angela Duckworth)"
+    },
+    {
+      "id": "adaptation_level_principle",
+      "front": "Adaptation-Level Principle",
+      "back": "Happiness is relative to prior experience; we adapt to gains and need more"
+    },
+    {
+      "id": "signature_strengths_and_virtues",
+      "front": "Signature Strengths & Virtues",
+      "back": "Core characteristics a person naturally has and uses for fulfilling, engaged living"
+    },
+    {
+      "id": "six_categories_of_virtues",
+      "front": "Six Categories of Virtues",
+      "back": "Wisdom, courage, humanity, justice, temperance, and transcendence"
+    },
+    {
+      "id": "wisdom",
+      "front": "Wisdom",
+      "back": "Sound judgment from deep understanding: creativity, curiosity, open-mindedness, love of learning, perspective"
+    },
+    {
+      "id": "courage",
+      "front": "Courage",
+      "back": "Strength to face fear and act on values: bravery, persistence, integrity, vitality"
+    },
+    {
+      "id": "humanity",
+      "front": "Humanity",
+      "back": "Compassion and support for others: love, kindness, social intelligence"
+    },
+    {
+      "id": "justice",
+      "front": "Justice",
+      "back": "Commitment to fairness and others’ rights: citizenship, fairness, leadership"
+    },
+    {
+      "id": "temperance",
+      "front": "Temperance",
+      "back": "Self-control over excess and impulses: forgiveness, humility, prudence, self-regulation"
+    },
+    {
+      "id": "transcendence",
+      "front": "Transcendence",
+      "back": "Finding meaning beyond yourself: appreciation of beauty, gratitude, hope, humor, spirituality"
+    }
+  ]
+}

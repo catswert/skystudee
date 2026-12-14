@@ -1,0 +1,711 @@
+{
+  "format": "StudyCardsDeck",
+  "version": 1,
+  "deckId": "ap_psych:unit_5_mental_health",
+  "name": "Unit 5 — AP Psychology — Mental Health",
+  "classCatalogId": "ap_psychology",
+  "className": "AP Psychology",
+  "unitName": "Unit 5",
+  "cards": [
+    {
+      "id": "abnormal_psychology",
+      "front": "Abnormal Psychology",
+      "back": "Study of unusual patterns of behavior, emotion, and thought, and their causes and treatments"
+    },
+    {
+      "id": "clinical_psychology",
+      "front": "Clinical Psychology",
+      "back": "Branch that assesses, diagnoses, treats, and prevents mental, emotional, and behavioral disorders"
+    },
+    {
+      "id": "psychology_student_syndrome",
+      "front": "Psychology Student Syndrome",
+      "back": "Students of abnormal psychology becoming convinced they have the disorders they study"
+    },
+    {
+      "id": "dsm_5_tr",
+      "front": "DSM-5-TR",
+      "back": "The APA’s manual of standardized criteria for diagnosing and classifying mental disorders"
+    },
+    {
+      "id": "icd_international_classification_of_diseases",
+      "front": "ICD (International Classification of Diseases)",
+      "back": "World Health Organization’s global system for classifying diseases, including mental disorders"
+    },
+    {
+      "id": "deviation",
+      "front": "Deviation",
+      "back": "Departing markedly from accepted social behavior and cultural expectations; one sign of disorder"
+    },
+    {
+      "id": "distress_sign_of_a_disorder",
+      "front": "Distress (Sign of a Disorder)",
+      "back": "Intense, prolonged emotional suffering that impairs daily functioning; one sign of disorder"
+    },
+    {
+      "id": "dysfunction",
+      "front": "Dysfunction",
+      "back": "Disrupted thinking, emotion, or behavior that seriously impairs normal daily activities"
+    },
+    {
+      "id": "the_3_ds_of_abnormal_behavior",
+      "front": "The 3 Ds of Abnormal Behavior",
+      "back": "Deviation, distress, and dysfunction: criteria for judging whether behavior is disordered"
+    },
+    {
+      "id": "stigma",
+      "front": "Stigma",
+      "back": "Negative stereotypes and disapproval toward people with mental disorders, discouraging them from seeking help"
+    },
+    {
+      "id": "green_ribbon",
+      "front": "Green Ribbon",
+      "back": "International symbol of mental health awareness, worn in May (Mental Health Awareness Month)"
+    },
+    {
+      "id": "biological_perspective_on_disorders",
+      "front": "Biological Perspective on Disorders",
+      "back": "Disorders stem from brain function, neurochemistry, and genetics"
+    },
+    {
+      "id": "behavioral_perspective_on_disorders",
+      "front": "Behavioral Perspective on Disorders",
+      "back": "Disorders are learned through maladaptive conditioning and reinforcement"
+    },
+    {
+      "id": "psychodynamic_perspective_on_disorders",
+      "front": "Psychodynamic Perspective on Disorders",
+      "back": "Disorders stem from unresolved unconscious conflicts, often from childhood"
+    },
+    {
+      "id": "humanistic_perspective_on_disorders",
+      "front": "Humanistic Perspective on Disorders",
+      "back": "Disorders arise when the drive for self-fulfillment and growth is blocked"
+    },
+    {
+      "id": "cognitive_perspective_on_disorders",
+      "front": "Cognitive Perspective on Disorders",
+      "back": "Disorders are caused by maladaptive thought patterns and dysfunctional beliefs"
+    },
+    {
+      "id": "evolutionary_perspective_on_disorders",
+      "front": "Evolutionary Perspective on Disorders",
+      "back": "Disorders are maladaptive behaviors that reduce survival and reproduction, often exaggerated adaptations"
+    },
+    {
+      "id": "sociocultural_perspective_on_disorders",
+      "front": "Sociocultural Perspective on Disorders",
+      "back": "Disorders stem from maladaptive social and cultural relationships, norms, and dynamics"
+    },
+    {
+      "id": "eclectic_approach",
+      "front": "Eclectic Approach",
+      "back": "Combining techniques from multiple therapies to fit each client’s needs"
+    },
+    {
+      "id": "biopsychosocial_model",
+      "front": "Biopsychosocial Model",
+      "back": "Disorders result from interacting biological, psychological, and sociocultural factors"
+    },
+    {
+      "id": "diathesis_stress_model",
+      "front": "Diathesis-Stress Model",
+      "back": "A genetic vulnerability (diathesis) plus environmental stress triggers a disorder"
+    },
+    {
+      "id": "anxiety_disorders",
+      "front": "Anxiety Disorders",
+      "back": "Excessive fear and anxiety disturbing behavior: GAD, panic disorder, phobias, social anxiety, agoraphobia"
+    },
+    {
+      "id": "specific_phobia",
+      "front": "Specific Phobia",
+      "back": "Intense, irrational fear of a specific object or situation, causing avoidance"
+    },
+    {
+      "id": "acrophobia",
+      "front": "Acrophobia",
+      "back": "Specific phobia: intense, persistent fear of heights"
+    },
+    {
+      "id": "arachnophobia",
+      "front": "Arachnophobia",
+      "back": "Specific phobia: intense, irrational fear of spiders"
+    },
+    {
+      "id": "agoraphobia",
+      "front": "Agoraphobia",
+      "back": "Fear of situations where escape is hard or help unavailable, like crowds"
+    },
+    {
+      "id": "panic_disorder",
+      "front": "Panic Disorder",
+      "back": "Recurrent, unexpected panic attacks plus ongoing worry about having more"
+    },
+    {
+      "id": "panic_attack",
+      "front": "Panic Attack",
+      "back": "Sudden intense fear peaking within minutes: pounding heart, breathlessness, sense of doom"
+    },
+    {
+      "id": "ataque_de_nervios",
+      "front": "Ataque de Nervios",
+      "back": "Latin American cultural syndrome: sudden shouting, crying, trembling, often after family stress"
+    },
+    {
+      "id": "social_anxiety_disorder",
+      "front": "Social Anxiety Disorder",
+      "back": "Persistent fear of social situations involving scrutiny or embarrassment, leading to avoidance"
+    },
+    {
+      "id": "taijin_kyofusho",
+      "front": "Taijin Kyofusho",
+      "back": "Japanese cultural form of social anxiety: fear one’s body or gaze offends others"
+    },
+    {
+      "id": "generalized_anxiety_disorder_gad",
+      "front": "Generalized Anxiety Disorder (GAD)",
+      "back": "Persistent, excessive worry about many everyday things, not tied to one cause"
+    },
+    {
+      "id": "obsessive_compulsive_disorder_ocd",
+      "front": "Obsessive-Compulsive Disorder (OCD)",
+      "back": "Unwanted recurring thoughts (obsessions) and repetitive acts (compulsions) that cause distress"
+    },
+    {
+      "id": "obsessions",
+      "front": "Obsessions",
+      "back": "Recurring, unwanted, intrusive thoughts, like fear of contamination"
+    },
+    {
+      "id": "compulsions",
+      "front": "Compulsions",
+      "back": "Repetitive behaviors or mental acts done to reduce obsession-driven anxiety, like checking locks"
+    },
+    {
+      "id": "hoarding_disorder",
+      "front": "Hoarding Disorder",
+      "back": "Persistent difficulty discarding possessions, causing clutter that makes living spaces unusable"
+    },
+    {
+      "id": "trauma_and_stressor_related_disorders",
+      "front": "Trauma- and Stressor-Related Disorders",
+      "back": "Distress after a traumatic or stressful event: hypervigilance, flashbacks, insomnia, detachment"
+    },
+    {
+      "id": "posttraumatic_stress_disorder_ptsd",
+      "front": "Posttraumatic Stress Disorder (PTSD)",
+      "back": "Lasting distress after trauma: flashbacks, avoidance of reminders, hypervigilance, emotional numbness"
+    },
+    {
+      "id": "depressive_disorders",
+      "front": "Depressive Disorders",
+      "back": "Persistent sad, empty, or irritable mood with physical and cognitive changes"
+    },
+    {
+      "id": "major_depressive_disorder_mdd",
+      "front": "Major Depressive Disorder (MDD)",
+      "back": "Pervasive low mood, low self-worth, and loss of interest or pleasure in activities"
+    },
+    {
+      "id": "persistent_depressive_disorder",
+      "front": "Persistent Depressive Disorder",
+      "back": "Milder but chronic depressed mood lasting at least two years (dysthymia)"
+    },
+    {
+      "id": "bipolar_disorders",
+      "front": "Bipolar Disorders",
+      "back": "Disorders alternating between periods of mania and depression"
+    },
+    {
+      "id": "bipolar_cycling",
+      "front": "Bipolar Cycling",
+      "back": "Shifting between manic and depressive states, which vary in length and intensity"
+    },
+    {
+      "id": "mania",
+      "front": "Mania",
+      "back": "Elevated mood, high energy, little need for sleep, racing thoughts, risky behavior"
+    },
+    {
+      "id": "hypomanic_episode",
+      "front": "Hypomanic Episode",
+      "back": "Elevated or irritable mood and energy lasting at least four days; milder than mania"
+    },
+    {
+      "id": "bipolar_i_disorder",
+      "front": "Bipolar I Disorder",
+      "back": "At least one full manic episode; more severe than Bipolar II"
+    },
+    {
+      "id": "bipolar_ii_disorder",
+      "front": "Bipolar II Disorder",
+      "back": "At least one hypomanic and one major depressive episode, but never full mania"
+    },
+    {
+      "id": "neurodevelopmental_disorders",
+      "front": "Neurodevelopmental Disorders",
+      "back": "Disorders beginning in childhood development that affect behavior and learning, like ADHD and autism"
+    },
+    {
+      "id": "attention_deficit_hyperactivity_disorder_adhd",
+      "front": "Attention-Deficit/Hyperactivity Disorder (ADHD)",
+      "back": "Persistent inattention and/or hyperactivity-impulsivity that interferes with functioning"
+    },
+    {
+      "id": "autism_spectrum_disorder_asd",
+      "front": "Autism Spectrum Disorder (ASD)",
+      "back": "Persistent social communication challenges plus restricted, repetitive behaviors and interests"
+    },
+    {
+      "id": "feeding_and_eating_disorders",
+      "front": "Feeding and Eating Disorders",
+      "back": "Disturbed eating or absorption of food that impairs health or functioning"
+    },
+    {
+      "id": "anorexia_nervosa",
+      "front": "Anorexia Nervosa",
+      "back": "Restricting food from intense fear of weight gain and distorted body image"
+    },
+    {
+      "id": "bulimia_nervosa",
+      "front": "Bulimia Nervosa",
+      "back": "Recurring binge eating followed by compensating behaviors like vomiting or excessive exercise"
+    },
+    {
+      "id": "schizophrenia_spectrum_disorders",
+      "front": "Schizophrenia Spectrum Disorders",
+      "back": "Disorders with delusions, hallucinations, disorganized thinking or movement, and negative symptoms"
+    },
+    {
+      "id": "psychosis",
+      "front": "Psychosis",
+      "back": "A mental state of disconnection from reality"
+    },
+    {
+      "id": "schizophrenia",
+      "front": "Schizophrenia",
+      "back": "Delusions, hallucinations, disorganized speech or behavior, and negative symptoms lasting at least six months"
+    },
+    {
+      "id": "positive_symptoms",
+      "front": "Positive Symptoms",
+      "back": "Added experiences absent in healthy people: delusions, hallucinations, disorganized speech or movement"
+    },
+    {
+      "id": "negative_symptoms",
+      "front": "Negative Symptoms",
+      "back": "Loss of normal functions: flat affect, alogia, anhedonia, avolition"
+    },
+    {
+      "id": "delusions",
+      "front": "Delusions",
+      "back": "False beliefs held firmly despite clear evidence against them"
+    },
+    {
+      "id": "delusions_of_persecution",
+      "front": "Delusions of Persecution",
+      "back": "False belief that one is being targeted, watched, or harassed"
+    },
+    {
+      "id": "delusions_of_grandeur",
+      "front": "Delusions of Grandeur",
+      "back": "False belief in one’s exceptional abilities, wealth, importance, or fame"
+    },
+    {
+      "id": "hallucinations",
+      "front": "Hallucinations",
+      "back": "False sensory experiences without a real stimulus, most often hearing voices"
+    },
+    {
+      "id": "disorganized_thinking_or_speech",
+      "front": "Disorganized Thinking or Speech",
+      "back": "Incoherent speech that jumps between unrelated topics, reflecting disordered thought"
+    },
+    {
+      "id": "word_salad",
+      "front": "Word Salad",
+      "back": "Jumbled, incoherent words and phrases with no logical connection"
+    },
+    {
+      "id": "disorganized_motor_behavior",
+      "front": "Disorganized Motor Behavior",
+      "back": "Abnormal or erratic movement, like agitation, bizarre postures, or repetitive rocking"
+    },
+    {
+      "id": "catatonia",
+      "front": "Catatonia",
+      "back": "Disordered movement: purposeless excitement (positive) or immobile stupor (negative)"
+    },
+    {
+      "id": "flat_affect",
+      "front": "Flat Affect",
+      "back": "Little or no emotional expression in face, voice, or reactions"
+    },
+    {
+      "id": "alogia",
+      "front": "Alogia",
+      "back": "Reduced speech output, like brief, uncommunicative replies; a negative symptom"
+    },
+    {
+      "id": "anhedonia",
+      "front": "Anhedonia",
+      "back": "Inability to feel pleasure, losing interest in once-enjoyed activities; a negative symptom"
+    },
+    {
+      "id": "avolition",
+      "front": "Avolition",
+      "back": "Lack of motivation for self-directed, purposeful activity, like hygiene; a negative symptom"
+    },
+    {
+      "id": "dopamine_hypothesis",
+      "front": "Dopamine Hypothesis",
+      "back": "Schizophrenia is linked to excess dopamine activity; dopamine-blocking drugs reduce symptoms"
+    },
+    {
+      "id": "dissociative_disorders",
+      "front": "Dissociative Disorders",
+      "back": "Disruptions in consciousness, memory, identity, or perception that impair functioning"
+    },
+    {
+      "id": "dissociative_amnesia",
+      "front": "Dissociative Amnesia",
+      "back": "Inability to recall important personal information, usually about trauma or stress"
+    },
+    {
+      "id": "dissociative_fugue",
+      "front": "Dissociative Fugue",
+      "back": "Sudden unexpected travel away from home with no memory of one’s past identity"
+    },
+    {
+      "id": "dissociative_identity_disorder_did",
+      "front": "Dissociative Identity Disorder (DID)",
+      "back": "Two or more distinct identities, with memory gaps and a disrupted sense of self"
+    },
+    {
+      "id": "personality_disorders",
+      "front": "Personality Disorders",
+      "back": "Inflexible, lasting patterns deviating from cultural norms, starting by adolescence or early adulthood"
+    },
+    {
+      "id": "cluster_a_personality_disorders",
+      "front": "Cluster A Personality Disorders",
+      "back": "Odd or eccentric: paranoid, schizoid, and schizotypal"
+    },
+    {
+      "id": "paranoid_personality_disorder",
+      "front": "Paranoid Personality Disorder",
+      "back": "Pervasive distrust and suspicion, reading others’ motives as malicious"
+    },
+    {
+      "id": "schizoid_personality_disorder",
+      "front": "Schizoid Personality Disorder",
+      "back": "Detachment from relationships and limited emotional expression; prefers being alone"
+    },
+    {
+      "id": "schizotypal_personality_disorder",
+      "front": "Schizotypal Personality Disorder",
+      "back": "Discomfort in close relationships, odd beliefs or perceptions, and eccentric behavior"
+    },
+    {
+      "id": "cluster_b_personality_disorders",
+      "front": "Cluster B Personality Disorders",
+      "back": "Dramatic, emotional, or erratic: antisocial, borderline, histrionic, narcissistic"
+    },
+    {
+      "id": "antisocial_personality_disorder",
+      "front": "Antisocial Personality Disorder",
+      "back": "Disregard for others’ rights: deceit, manipulation, lawbreaking, and no remorse"
+    },
+    {
+      "id": "histrionic_personality_disorder",
+      "front": "Histrionic Personality Disorder",
+      "back": "Excessive emotionality and attention-seeking; uncomfortable when not the center of attention"
+    },
+    {
+      "id": "narcissistic_personality_disorder",
+      "front": "Narcissistic Personality Disorder",
+      "back": "Grandiosity, need for admiration, and lack of empathy"
+    },
+    {
+      "id": "borderline_personality_disorder",
+      "front": "Borderline Personality Disorder",
+      "back": "Unstable relationships, self-image, and emotions; impulsivity and intense fear of abandonment"
+    },
+    {
+      "id": "cluster_c_personality_disorders",
+      "front": "Cluster C Personality Disorders",
+      "back": "Anxious or fearful: avoidant, dependent, and obsessive-compulsive"
+    },
+    {
+      "id": "avoidant_personality_disorder",
+      "front": "Avoidant Personality Disorder",
+      "back": "Social inhibition, feelings of inadequacy, and hypersensitivity to criticism"
+    },
+    {
+      "id": "dependent_personality_disorder",
+      "front": "Dependent Personality Disorder",
+      "back": "Excessive need to be cared for: clingy, submissive, can’t decide without reassurance"
+    },
+    {
+      "id": "obsessive_compulsive_personality_disorder_ocpd",
+      "front": "Obsessive-Compulsive Personality Disorder (OCPD)",
+      "back": "Preoccupation with order, perfectionism, and control at the cost of flexibility"
+    },
+    {
+      "id": "deinstitutionalization",
+      "front": "Deinstitutionalization",
+      "back": "Moving patients from psychiatric hospitals to community-based care, starting mid-20th century"
+    },
+    {
+      "id": "deinstitutionalizations_unintended_consequences",
+      "front": "Deinstitutionalization’s Unintended Consequences",
+      "back": "Underfunded community care left many patients homeless or incarcerated"
+    },
+    {
+      "id": "evidence_based_interventions",
+      "front": "Evidence-Based Interventions",
+      "back": "Treatments backed by scientific research, like CBT, exposure therapy, and interpersonal therapy"
+    },
+    {
+      "id": "interpersonal_therapy_ipt",
+      "front": "Interpersonal Therapy (IPT)",
+      "back": "Evidence-based therapy improving relationships and role transitions; often used for depression"
+    },
+    {
+      "id": "therapeutic_alliance",
+      "front": "Therapeutic Alliance",
+      "back": "The trusting, collaborative relationship between therapist and client that drives good outcomes"
+    },
+    {
+      "id": "cultural_humility",
+      "front": "Cultural Humility",
+      "back": "Therapist’s ongoing self-reflection and openness to learning about clients’ cultural identities"
+    },
+    {
+      "id": "nonmaleficence",
+      "front": "Nonmaleficence",
+      "back": "Ethical principle of “do no harm”: avoid treatments that could hurt clients"
+    },
+    {
+      "id": "fidelity",
+      "front": "Fidelity",
+      "back": "Ethical principle of trust, honesty, and commitment, like keeping confidentiality promises"
+    },
+    {
+      "id": "integrity",
+      "front": "Integrity",
+      "back": "Ethical principle of honesty and consistency, like dropping an assessment found invalid"
+    },
+    {
+      "id": "respect_for_peoples_rights_and_dignity",
+      "front": "Respect for People’s Rights & Dignity",
+      "back": "Honoring clients’ worth, privacy, confidentiality, and self-determination"
+    },
+    {
+      "id": "psychodynamic_therapies",
+      "front": "Psychodynamic Therapies",
+      "back": "Uncover unconscious conflicts and past experiences to build insight into current problems"
+    },
+    {
+      "id": "free_association",
+      "front": "Free Association",
+      "back": "Saying whatever comes to mind, uncensored, to reveal unconscious conflicts"
+    },
+    {
+      "id": "transference",
+      "front": "Transference",
+      "back": "Patient redirects emotions from childhood relationships onto the therapist"
+    },
+    {
+      "id": "dream_interpretation",
+      "front": "Dream Interpretation",
+      "back": "Analyzing dream content to uncover unconscious thoughts and unresolved conflicts"
+    },
+    {
+      "id": "person_centered_therapy",
+      "front": "Person-Centered Therapy",
+      "back": "Rogers’ humanistic therapy: empathy, genuineness, and unconditional positive regard support client growth"
+    },
+    {
+      "id": "active_listening",
+      "front": "Active Listening",
+      "back": "Therapist echoes, restates, and clarifies what the client says to show empathy"
+    },
+    {
+      "id": "unconditional_positive_regard",
+      "front": "Unconditional Positive Regard",
+      "back": "Total acceptance and support of the client, whatever they say or do"
+    },
+    {
+      "id": "group_therapy",
+      "front": "Group Therapy",
+      "back": "Therapy with multiple clients: peer support and shared perspectives, but less individual attention"
+    },
+    {
+      "id": "individual_therapy",
+      "front": "Individual Therapy",
+      "back": "One-on-one therapy: personalized attention, but no peer support and higher cost"
+    },
+    {
+      "id": "cognitive_therapies",
+      "front": "Cognitive Therapies",
+      "back": "Identify and change negative thought patterns and beliefs to improve emotions and behavior"
+    },
+    {
+      "id": "maladaptive_thinking",
+      "front": "Maladaptive Thinking",
+      "back": "Negative, irrational thought patterns that fuel distress, like perfectionism; therapy targets them"
+    },
+    {
+      "id": "cognitive_restructuring",
+      "front": "Cognitive Restructuring",
+      "back": "Challenging negative thoughts with evidence and replacing them with realistic ones"
+    },
+    {
+      "id": "cognitive_triad",
+      "front": "Cognitive Triad",
+      "back": "Beck’s pattern of negative thoughts about self, world, and future that sustains depression"
+    },
+    {
+      "id": "applied_behavior_analysis_aba",
+      "front": "Applied Behavior Analysis (ABA)",
+      "back": "Uses conditioning and reinforcement to improve specific behaviors; common for autism"
+    },
+    {
+      "id": "exposure_therapy",
+      "front": "Exposure Therapy",
+      "back": "Gradually, repeatedly facing feared objects or situations in a safe setting to reduce anxiety"
+    },
+    {
+      "id": "systematic_desensitization",
+      "front": "Systematic Desensitization",
+      "back": "Pairing relaxation with step-by-step exposure up a fear hierarchy"
+    },
+    {
+      "id": "aversion_therapy",
+      "front": "Aversion Therapy",
+      "back": "Pairing an unwanted behavior with something unpleasant, like a bitter taste with smoking"
+    },
+    {
+      "id": "token_economy",
+      "front": "Token Economy",
+      "back": "Earning tokens for desired behaviors, exchanged later for rewards or privileges"
+    },
+    {
+      "id": "biofeedback",
+      "front": "Biofeedback",
+      "back": "Using electronic readouts of body states like heart rate to learn to control them"
+    },
+    {
+      "id": "cognitive_behavioral_therapy_cbt",
+      "front": "Cognitive-Behavioral Therapy (CBT)",
+      "back": "Changes dysfunctional thoughts and behaviors together; used for depression, anxiety, PTSD, OCD"
+    },
+    {
+      "id": "dialectical_behavior_therapy_dbt",
+      "front": "Dialectical Behavior Therapy (DBT)",
+      "back": "CBT teaching mindfulness, distress tolerance, emotion regulation, interpersonal skills; used for borderline"
+    },
+    {
+      "id": "rational_emotive_behavior_therapy_rebt",
+      "front": "Rational-Emotive Behavior Therapy (REBT)",
+      "back": "CBT that challenges irrational beliefs, like “I must be perfect,” to reduce distress"
+    },
+    {
+      "id": "hypnosis",
+      "front": "Hypnosis",
+      "back": "Relaxed, focused state that eases pain and anxiety but can’t recover accurate memories"
+    },
+    {
+      "id": "psychotropic_medication_therapy",
+      "front": "Psychotropic Medication Therapy",
+      "back": "Treating disorders with medications that change brain chemistry, often alongside therapy"
+    },
+    {
+      "id": "psychoactive_medications",
+      "front": "Psychoactive Medications",
+      "back": "Drugs affecting brain chemistry, used to relieve symptoms of mental disorders"
+    },
+    {
+      "id": "antidepressants",
+      "front": "Antidepressants",
+      "back": "Drugs that raise serotonin and norepinephrine levels to treat depression"
+    },
+    {
+      "id": "ssris_selective_serotonin_reuptake_inhibitors",
+      "front": "SSRIs (Selective Serotonin Reuptake Inhibitors)",
+      "back": "Common antidepressants raising serotonin by blocking its reuptake, like Prozac and Zoloft"
+    },
+    {
+      "id": "lithium",
+      "front": "Lithium",
+      "back": "Mood stabilizer for bipolar disorder that reduces manic and depressive episodes"
+    },
+    {
+      "id": "antianxiety_drugs",
+      "front": "Antianxiety Drugs",
+      "back": "Drugs that calm excessive anxiety by acting on brain neurotransmitters"
+    },
+    {
+      "id": "benzodiazepines",
+      "front": "Benzodiazepines",
+      "back": "Fast-acting antianxiety drugs boosting GABA, like Xanax; can be habit-forming"
+    },
+    {
+      "id": "buspirone_azapirone",
+      "front": "Buspirone (Azapirone)",
+      "back": "Non-sedating antianxiety drug for GAD; slower onset, low dependency risk"
+    },
+    {
+      "id": "antipsychotic_medications",
+      "front": "Antipsychotic Medications",
+      "back": "Drugs that reduce delusions, hallucinations, and disorganized thinking, often by blocking dopamine"
+    },
+    {
+      "id": "typical_antipsychotics",
+      "front": "Typical Antipsychotics",
+      "back": "Older antipsychotics like Haldol; treat positive symptoms but risk motor side effects"
+    },
+    {
+      "id": "atypical_antipsychotics",
+      "front": "Atypical Antipsychotics",
+      "back": "Newer antipsychotics; treat positive and negative symptoms with fewer motor side effects"
+    },
+    {
+      "id": "tardive_dyskinesia",
+      "front": "Tardive Dyskinesia",
+      "back": "Involuntary facial and limb movements from long-term antipsychotic use"
+    },
+    {
+      "id": "psychosurgery",
+      "front": "Psychosurgery",
+      "back": "Surgically altering brain tissue to treat severe disorders; a last resort"
+    },
+    {
+      "id": "lobotomy",
+      "front": "Lobotomy",
+      "back": "Severing prefrontal cortex connections; once used for severe disorders, now abandoned"
+    },
+    {
+      "id": "lesioning",
+      "front": "Lesioning",
+      "back": "Deliberately destroying small, targeted brain areas, like seizure focal points in epilepsy"
+    },
+    {
+      "id": "deep_brain_stimulation_dbs",
+      "front": "Deep Brain Stimulation (DBS)",
+      "back": "Implanted electrodes send electrical pulses; used for severe, treatment-resistant OCD"
+    },
+    {
+      "id": "transcranial_magnetic_stimulation_tms",
+      "front": "Transcranial Magnetic Stimulation (TMS)",
+      "back": "Non-invasive magnetic pulses stimulate brain cells; mainly used for depression"
+    },
+    {
+      "id": "electroconvulsive_therapy_ect",
+      "front": "Electroconvulsive Therapy (ECT)",
+      "back": "Brief electric current induces a seizure under anesthesia; for severe, treatment-resistant depression"
+    }
+  ]
+}

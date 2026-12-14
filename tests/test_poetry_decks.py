@@ -41,7 +41,7 @@ class PoetryDeckTests(unittest.TestCase):
 
     def test_schema_17_seed(self):
         s = (ROOT / "src/skystudee.html").read_text()
-        self.assertIn("const APP_VERSION = 17;", s)
+        self.assertIn("const APP_VERSION = 18;", s)
         self.assertIn("function seedPoetryDecksForUpgrade", s)
         self.assertIn("seedPoetryDecksForUpgrade(target, saved.version);", s)
         self.assertIn('bundledUnit(target, english.id, "Poetry")', s)
