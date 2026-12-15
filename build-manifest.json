@@ -1,11 +1,11 @@
 {
   "format": "SkyStudeeStaticBuild",
   "formatVersion": 1,
-  "version": "unit5-decks-v26-20261213",
-  "sourceSha256": "7072bb44ec21ed3c99dff23dc24cc21944f7416e558256b817583c28b6045f09",
-  "sourceBytes": 561000,
+  "version": "unit5-split-v27-20261215",
+  "sourceSha256": "7a74f115584c2c5d31dca9a1b755e8626a18f69b946a3b06d2ac37177852cc20",
+  "sourceBytes": 551491,
   "loaderTemplateSha256": "923042842520a72c3bfe4c43ed946dd9f9d62348fab1d7ed0acdbd53a9a18f28",
-  "loaderSha256": "3a08e8721ab858d9ee37e246db5805ecc42027e92463117b03cb15a1d3a4f6b8",
+  "loaderSha256": "00ac30643dbecd5827859cabf14164c983476b4e3aff0aeab4b21a98ecc567a2",
   "chunkChars": 9792,
   "parts": [
     {
@@ -31,82 +31,77 @@
     {
       "path": "assets/mobile-build-05",
       "bytes": 9792,
-      "sha256": "2744230829a154c2cd4c5eb7679b4156722359e8573388c01347169b25fb3129"
+      "sha256": "57485d1488f1c701ebf199b39c0556e68b297ebca5034db0f8bffd33fd0419c1"
     },
     {
       "path": "assets/mobile-build-06",
       "bytes": 9792,
-      "sha256": "556e47b1ce280b0e9f74b2bf8a9f7bf009a43a7591b378ddafb7811b0b804243"
+      "sha256": "40b57bd520fe98e445de7ab5ca51e2eb2509877752389d3e81c5e4de9cc292d3"
     },
     {
       "path": "assets/mobile-build-07",
       "bytes": 9792,
-      "sha256": "b7b1281b3fd87de64a0869270dfb81ffb92eb149d70ebae750a2bdad5ab14bf4"
+      "sha256": "0c204ae6b92657de00862d7666c6e7b8363c1e5c0a5738212f6fc1b41dd5580f"
     },
     {
       "path": "assets/mobile-build-08",
       "bytes": 9792,
-      "sha256": "679c936e90d47dcab69f69f3c850a2a424007d20e8408bc57d6c06bf8b1aa253"
+      "sha256": "8f7232d41b39c3197a89e9099d1232d643c6f14cabf43669684de47bd48b06ab"
     },
     {
       "path": "assets/mobile-build-09",
       "bytes": 9792,
-      "sha256": "497b84649271e7830575ab0746e2f2ec701183bb4b216ce4f8d586f926428874"
+      "sha256": "fb1461254d68ef095b9d752c91ba61744bebe9da2ba40ff5aad7014a729e1283"
     },
     {
       "path": "assets/mobile-build-10",
       "bytes": 9792,
-      "sha256": "adc05c2303c2eda818bd430ddac88dee803d51e4c6de62280989afccde893e3c"
+      "sha256": "d98d127ad6dea725cf3df80abb8792f4eda62fd1fa5f6cd1fedfa4b1794e89a2"
     },
     {
       "path": "assets/mobile-build-11",
       "bytes": 9792,
-      "sha256": "ec747b9cc5e6eba334579f50d4f292b15fdd107210d41110e8df283e2a7ce30f"
+      "sha256": "e4283143e9cb73342f665fec7cf0d84fe44ae862d929b31b90c7c4228481643c"
     },
     {
       "path": "assets/mobile-build-12",
       "bytes": 9792,
-      "sha256": "0c0a1bcb487c2dee80cd409bab4e5565b18293a74bcbdc9dd8fb1a5c12544748"
+      "sha256": "82c3f5bba28eaebdfe5135c48cb5d8e5a8fa3351562fa58e531e4df5e7352100"
     },
     {
       "path": "assets/mobile-build-13",
       "bytes": 9792,
-      "sha256": "32417af6d4f4a628e52ccb610a8994f23c440e0393b4c3e67b6455f8342887e6"
+      "sha256": "3bf490c11da13fd9397af8745853e3dd4095fc99d589d52c9226081509c9fe81"
     },
     {
       "path": "assets/mobile-build-14",
       "bytes": 9792,
-      "sha256": "1621da24066a1e7726cdd631abc157768cb922e29ffbd56f0c7112068e1ab241"
+      "sha256": "aa2186d362992296ddb209db1a4125c747b071e016b1a6b11bdf85d5186caabc"
     },
     {
       "path": "assets/mobile-build-15",
       "bytes": 9792,
-      "sha256": "b9767759ff6777bb6dffafe9be99d3639bb47bda490a743351bd7c7165706658"
+      "sha256": "3e17040998035480a11367ee728b8cf8bf4e4feb2b35de495e82e5bd524386c4"
     },
     {
       "path": "assets/mobile-build-16",
       "bytes": 9792,
-      "sha256": "bf1bc3f34c494cdc5744bec6c5203ec34d5889bba65e8cbc864d509ac6bcdbdf"
+      "sha256": "b2a9aff37c6a5c075e529f1a94e361021a92f4ca487357e4769236be9ce891df"
     },
     {
       "path": "assets/mobile-build-17",
       "bytes": 9792,
-      "sha256": "c90c548992196e2eed75e60612731381ec965450a82dfbf66e27afc9fd7592dd"
+      "sha256": "43a36d1c04af1251493561887c26dc9b660b4a5737317c56ab18b5430e87ca21"
     },
     {
       "path": "assets/mobile-build-18",
       "bytes": 9792,
-      "sha256": "9bb6d0cf7a835aaae3d42c51bd3a05dd6aac3cd48fbb39ec5c5032a25f02ea3a"
+      "sha256": "048dbf956bad25998de711303f167f849978efa9879367cad30a066b0de8b120"
     },
     {
       "path": "assets/mobile-build-19",
-      "bytes": 9792,
-      "sha256": "8b38fc0acdcaa5d0913e9905184d1c895bfef79c956ad5df4560a778409f15d3"
-    },
-    {
-      "path": "assets/mobile-build-20",
-      "bytes": 2592,
-      "sha256": "d54bdd0d8e5e308af44e9e57dadcac268d91643babe5df82c6d1f263f727bb1a"
+      "bytes": 8684,
+      "sha256": "bfede26817e158b18f4ff2c72f40a69269b4b7056cc24a3827c30f476afc91d4"
     }
   ]
 }

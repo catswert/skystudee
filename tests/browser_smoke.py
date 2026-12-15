@@ -273,54 +273,82 @@ def run(source: str, baseline: str | None) -> dict:
         deleted_learning_page, deleted_learning_errors = new_page(saved=deleted_learning)
         check('deleted Learning deck stays deleted at schema 16', not deleted_learning_errors and deleted_learning_page.evaluate('!appState.decks[LEARNING_DECK_ID]'))
 
-        check('Unit 5 decks bundled in AP Psychology / Unit 5, Physical Health first', page.evaluate("""() => {
-          const physical = appState.decks[PHYSICAL_HEALTH_DECK_ID], mental = appState.decks[MENTAL_HEALTH_DECK_ID];
+        unit5_order = """() => {
           const dev = appState.decks[DEVELOPMENT_DECK_ID];
-          return physical?.preloaded === true && physical.cards.length === 35 && mental?.cards.length === 140 &&
-            physical.classId === dev.classId && mental.classId === dev.classId && physical.unitId === mental.unitId &&
-            appState.units[physical.unitId]?.name === 'Unit 5' && mental.order > (Number(physical.order) || 0);
-        }"""))
+          const decks = UNIT5_DECKS.map(([id]) => appState.decks[id]);
+          const unit5 = Object.values(appState.units).filter(u => u.classId === dev.classId && normalizeLibraryText(u.name) === 'unit 5');
+          return decks.every(Boolean) && unit5.length === 1 && decks.every(d => d.preloaded && d.classId === dev.classId && d.unitId === unit5[0].id) &&
+            decks.every((d, i) => i === 0 || Number(d.order) > Number(decks[i - 1].order));
+        }"""
+        check('Unit 5 is Physical Health, then Mental Health Disorders, Treatments, Medications', page.evaluate(unit5_order) and
+              page.evaluate("UNIT5_DECKS.map(([id]) => appState.decks[id].cards.length).join()") == '35,88,40,30')
+        check('no poetry decks or English class in a fresh profile', page.evaluate(
+            "!RETIRED_POETRY_DECK_IDS.some(id => appState.decks[id]) && !appState.decks[RETIRED_MENTAL_HEALTH_DECK_ID] && !Object.values(appState.classes).some(c => c.familyId === 'english')"))
         pre_unit5 = page.evaluate("plainJson(appState)")
         pre_unit5['version'] = 17
-        for key in ('ap_psych:unit_5_physical_health', 'ap_psych:unit_5_mental_health'): pre_unit5['decks'].pop(key, None)
-        unit5_id = next(k for k, v in pre_unit5['units'].items() if v['name'] == 'Unit 5')
-        pre_unit5['units'].pop(unit5_id)
+        for key in page.evaluate("UNIT5_DECKS.map(([id]) => id)"): pre_unit5['decks'].pop(key, None)
+        pre_unit5['units'].pop(next(k for k, v in pre_unit5['units'].items() if v['name'] == 'Unit 5'))
         unit5_page, unit5_errors = new_page(saved=pre_unit5)
-        check('v17 profile gains both Unit 5 decks in one new Unit 5', not unit5_errors and unit5_page.evaluate("""() => {
-          const physical = appState.decks[PHYSICAL_HEALTH_DECK_ID], mental = appState.decks[MENTAL_HEALTH_DECK_ID];
-          const dev = appState.decks[DEVELOPMENT_DECK_ID];
-          const unit5 = Object.values(appState.units).filter(u => u.classId === dev.classId && normalizeLibraryText(u.name) === 'unit 5');
-          return !!physical && !!mental && unit5.length === 1 && physical.unitId === unit5[0].id && mental.unitId === unit5[0].id &&
-            mental.order > physical.order;
-        }"""))
-        unit5_page.evaluate("delete appState.decks[MENTAL_HEALTH_DECK_ID];persistState({includeSession:false})")
-        deleted_unit5 = unit5_page.evaluate('JSON.parse(localStorage.getItem(STORAGE_KEY))')
-        deleted_unit5_page, deleted_unit5_errors = new_page(saved=deleted_unit5)
-        check('deleted Unit 5 deck stays deleted at schema 18', not deleted_unit5_errors and deleted_unit5_page.evaluate('!appState.decks[MENTAL_HEALTH_DECK_ID] && !!appState.decks[PHYSICAL_HEALTH_DECK_ID]'))
+        check('v17 profile gains all four Unit 5 decks in one new Unit 5', not unit5_errors and unit5_page.evaluate(unit5_order))
 
-        check('poetry decks bundled in English / Poetry', page.evaluate("""() => {
-          const a = appState.decks[POETRY_MOVEMENTS_DECK_ID], b = appState.decks[POETRY_POEMS_DECK_ID];
-          const cls = appState.classes[a?.classId];
-          return a?.cards.length === 85 && b?.cards.length === 38 && a.classId === b.classId && a.unitId === b.unitId &&
-            cls?.name === 'English' && cls.familyId === 'english' && appState.units[a.unitId]?.name === 'Poetry';
-        }"""))
-        pre_poetry = page.evaluate("plainJson(appState)")
-        pre_poetry['version'] = 16
-        for key in ('english:poetry_movements', 'english:poetry_poems'): pre_poetry['decks'].pop(key, None)
-        pre_poetry['classes'] = {k:v for k,v in pre_poetry['classes'].items() if v.get('familyId') != 'english'}
-        pre_poetry['units'] = {k:v for k,v in pre_poetry['units'].items() if v['classId'] in pre_poetry['classes']}
-        pre_poetry['classes']['class:ap_lit:mine'] = {'id':'class:ap_lit:mine','catalogId':'ap_english_literature_and_composition','name':'AP English Literature and Composition','familyId':'english','order':5}
-        pre_poetry['decks']['mine:othello'] = {'id':'mine:othello','name':'Othello','cards':[{'id':'o','front':'Iago','back':'Villain'}],'facts':{},'classId':'class:ap_lit:mine','unitId':None}
-        poetry_page, poetry_errors = new_page(saved=pre_poetry)
-        check('v16 profile gets poetry decks in its existing English class', not poetry_errors and poetry_page.evaluate("""() => {
-          const a = appState.decks[POETRY_MOVEMENTS_DECK_ID], b = appState.decks[POETRY_POEMS_DECK_ID];
-          return a?.classId === 'class:ap_lit:mine' && b?.classId === 'class:ap_lit:mine' &&
-            appState.units[a.unitId]?.name === 'Poetry' && !appState.classes['class:english:bundled'];
-        }"""))
-        poetry_page.evaluate("delete appState.decks[POETRY_POEMS_DECK_ID];persistState({includeSession:false})")
-        deleted_poetry = poetry_page.evaluate('JSON.parse(localStorage.getItem(STORAGE_KEY))')
-        deleted_poetry_page, deleted_poetry_errors = new_page(saved=deleted_poetry)
-        check('deleted poetry deck stays deleted at schema 17', not deleted_poetry_errors and deleted_poetry_page.evaluate('!appState.decks[POETRY_POEMS_DECK_ID] && !!appState.decks[POETRY_MOVEMENTS_DECK_ID]'))
+        # A schema-18 profile: combined Mental Health deck with progress, plus the poetry decks.
+        v18 = page.evaluate("""() => {
+          const s = plainJson(appState);
+          const physical = s.decks[PHYSICAL_HEALTH_DECK_ID];
+          for (const [id] of UNIT5_DECKS.slice(1)) delete s.decks[id];
+          const old = createDeckRecord({ id: RETIRED_MENTAL_HEALTH_DECK_ID, name: 'Unit 5 — AP Psychology — Mental Health',
+            cards: [...MENTAL_DISORDERS_CARDS, ...MENTAL_TREATMENTS_CARDS, ...MENTAL_MEDICATIONS_CARDS], preloaded: true,
+            classId: physical.classId, unitId: physical.unitId, order: 1 });
+          Object.assign(old.facts['schizophrenia|front'], { directCorrect: 3, lastResult: 'correct' });
+          Object.assign(old.facts['exposure_therapy|front'], { directWrong: 2, lastResult: 'wrong' });
+          Object.assign(old.facts['lithium|back'], { directCorrect: 1, typedCorrect: 1 });
+          old.dailyEvidence = { '2026-12-14': { 'schizophrenia|front': { attempts: 3, correct: 3, wrong: 0 },
+                                                'lithium|back': { attempts: 1, correct: 1, wrong: 0 } } };
+          old.lifetime = { answers: 6, correct: 4, wrong: 2, typedAnswers: 1, selfAnswers: 5 };
+          old.coldTests = [{ at: '2026-12-14T10:00:00.000Z', score: 0.5 }];
+          s.decks[old.id] = plainJson(old);
+          s.activeDeckId = old.id;
+          s.studySet.deckIds = [old.id, PHYSICAL_HEALTH_DECK_ID];
+          const eng = 'class:english:bundled', unit = 'unit:poetry:bundled:class:english:bundled';
+          s.classes[eng] = { id: eng, catalogId: null, name: 'English', familyId: 'english', order: 9 };
+          s.units[unit] = { id: unit, classId: eng, name: 'Poetry', order: 0 };
+          s.classes['class:ap_lit:mine'] = { id: 'class:ap_lit:mine', catalogId: null, name: 'AP Lit', familyId: 'english', order: 10 };
+          s.units['unit:mine:poetry'] = { id: 'unit:mine:poetry', classId: 'class:ap_lit:mine', name: 'Poetry', order: 0 };
+          for (const [id, order] of [['english:poetry_movements', 0], ['english:poetry_poems', 1]]) {
+            s.decks[id] = plainJson(createDeckRecord({ id, name: id, cards: [{ id: 'a', front: 'x', back: 'y' }], preloaded: true, classId: eng, unitId: unit, order }));
+          }
+          s.decks['mine:othello'] = plainJson(createDeckRecord({ id: 'mine:othello', name: 'Othello', cards: [{ id: 'o', front: 'Iago', back: 'Villain' }], classId: 'class:ap_lit:mine' }));
+          s.version = 18;
+          return s;
+        }""")
+        split_page, split_errors = new_page(saved=v18)
+        split = split_page.evaluate("""() => {
+          const [dis, treat, med] = UNIT5_DECKS.slice(1).map(([id]) => appState.decks[id]);
+          return {
+            old: !!appState.decks[RETIRED_MENTAL_HEALTH_DECK_ID],
+            facts: [dis.facts['schizophrenia|front'].directCorrect, treat.facts['exposure_therapy|front'].directWrong,
+                    med.facts['lithium|back'].directCorrect, med.facts['lithium|back'].typedCorrect],
+            lifetime: [dis.lifetime.answers, treat.lifetime.wrong, med.lifetime.typedAnswers, med.lifetime.selfAnswers],
+            daily: [Object.keys(dis.dailyEvidence['2026-12-14'] || {}).join(), Object.keys(med.dailyEvidence['2026-12-14'] || {}).join(), !treat.dailyEvidence['2026-12-14']],
+            cold: [dis.coldTests.length, med.coldTests.length],
+            active: activeDeckId === dis.id, set: appState.studySet.deckIds.join(),
+            poetry: RETIRED_POETRY_DECK_IDS.some(id => appState.decks[id]),
+            english: !!appState.classes['class:english:bundled'] || !!appState.units['unit:poetry:bundled:class:english:bundled'],
+            mine: !!appState.classes['class:ap_lit:mine'] && !!appState.units['unit:mine:poetry'] && !!appState.decks['mine:othello']
+          };
+        }""")
+        check('v18 Mental Health deck splits into three, in its old place', not split_errors and not split['old'] and split_page.evaluate(unit5_order))
+        check('split carries each card\'s progress to its new deck', split['facts'] == [3, 2, 1, 1] and split['lifetime'] == [3, 2, 1, 0] and
+              split['daily'] == ['schizophrenia|front', 'lithium|back', True] and split['cold'] == [1, 0])
+        check('split repoints the active deck and study set at Disorders', split['active'] and
+              split['set'] == 'ap_psych:unit_5_mental_health_disorders,ap_psych:unit_5_physical_health')
+        check('v18 poetry decks, their Poetry unit and English class are removed', not split['poetry'] and not split['english'])
+        check('the user\'s own English class, unit and decks are kept', split['mine'])
+        split_page.evaluate("delete appState.decks[MENTAL_MEDICATIONS_DECK_ID];persistState({includeSession:false})")
+        after_split = split_page.evaluate('JSON.parse(localStorage.getItem(STORAGE_KEY))')
+        after_split_page, after_split_errors = new_page(saved=after_split)
+        check('a Unit 5 deck deleted after the split stays deleted at schema 19', not after_split_errors and after_split_page.evaluate(
+            '!appState.decks[MENTAL_MEDICATIONS_DECK_ID] && !!appState.decks[MENTAL_DISORDERS_DECK_ID] && !appState.decks[RETIRED_MENTAL_HEALTH_DECK_ID]'))
 
         # Duplicate classes/units (e.g. created independently on two synced devices) merge into one.
         dup = page.evaluate("plainJson(appState)")

@@ -1,0 +1,211 @@
+{
+  "format": "StudyCardsDeck",
+  "version": 1,
+  "deckId": "ap_psych:unit_5_mental_health_treatments",
+  "name": "Unit 5 — AP Psychology — Mental Health — Treatments",
+  "classCatalogId": "ap_psychology",
+  "className": "AP Psychology",
+  "unitName": "Unit 5",
+  "cards": [
+    {
+      "id": "eclectic_approach",
+      "front": "Eclectic Approach",
+      "back": "Combining techniques from multiple therapies to fit each client’s needs"
+    },
+    {
+      "id": "deinstitutionalization",
+      "front": "Deinstitutionalization",
+      "back": "Moving patients from psychiatric hospitals to community-based care, starting mid-20th century"
+    },
+    {
+      "id": "deinstitutionalizations_unintended_consequences",
+      "front": "Deinstitutionalization’s Unintended Consequences",
+      "back": "Underfunded community care left many patients homeless or incarcerated"
+    },
+    {
+      "id": "evidence_based_interventions",
+      "front": "Evidence-Based Interventions",
+      "back": "Treatments backed by scientific research, like CBT, exposure therapy, and interpersonal therapy"
+    },
+    {
+      "id": "interpersonal_therapy_ipt",
+      "front": "Interpersonal Therapy (IPT)",
+      "back": "Evidence-based therapy improving relationships and role transitions; often used for depression"
+    },
+    {
+      "id": "therapeutic_alliance",
+      "front": "Therapeutic Alliance",
+      "back": "The trusting, collaborative relationship between therapist and client that drives good outcomes"
+    },
+    {
+      "id": "cultural_humility",
+      "front": "Cultural Humility",
+      "back": "Therapist’s ongoing self-reflection and openness to learning about clients’ cultural identities"
+    },
+    {
+      "id": "nonmaleficence",
+      "front": "Nonmaleficence",
+      "back": "Ethical principle of “do no harm”: avoid treatments that could hurt clients"
+    },
+    {
+      "id": "fidelity",
+      "front": "Fidelity",
+      "back": "Ethical principle of trust, honesty, and commitment, like keeping confidentiality promises"
+    },
+    {
+      "id": "integrity",
+      "front": "Integrity",
+      "back": "Ethical principle of honesty and consistency, like dropping an assessment found invalid"
+    },
+    {
+      "id": "respect_for_peoples_rights_and_dignity",
+      "front": "Respect for People’s Rights & Dignity",
+      "back": "Honoring clients’ worth, privacy, confidentiality, and self-determination"
+    },
+    {
+      "id": "psychodynamic_therapies",
+      "front": "Psychodynamic Therapies",
+      "back": "Uncover unconscious conflicts and past experiences to build insight into current problems"
+    },
+    {
+      "id": "free_association",
+      "front": "Free Association",
+      "back": "Saying whatever comes to mind, uncensored, to reveal unconscious conflicts"
+    },
+    {
+      "id": "transference",
+      "front": "Transference",
+      "back": "Patient redirects emotions from childhood relationships onto the therapist"
+    },
+    {
+      "id": "dream_interpretation",
+      "front": "Dream Interpretation",
+      "back": "Analyzing dream content to uncover unconscious thoughts and unresolved conflicts"
+    },
+    {
+      "id": "person_centered_therapy",
+      "front": "Person-Centered Therapy",
+      "back": "Rogers’ humanistic therapy: empathy, genuineness, and unconditional positive regard support client growth"
+    },
+    {
+      "id": "active_listening",
+      "front": "Active Listening",
+      "back": "Therapist echoes, restates, and clarifies what the client says to show empathy"
+    },
+    {
+      "id": "unconditional_positive_regard",
+      "front": "Unconditional Positive Regard",
+      "back": "Total acceptance and support of the client, whatever they say or do"
+    },
+    {
+      "id": "group_therapy",
+      "front": "Group Therapy",
+      "back": "Therapy with multiple clients: peer support and shared perspectives, but less individual attention"
+    },
+    {
+      "id": "individual_therapy",
+      "front": "Individual Therapy",
+      "back": "One-on-one therapy: personalized attention, but no peer support and higher cost"
+    },
+    {
+      "id": "cognitive_therapies",
+      "front": "Cognitive Therapies",
+      "back": "Identify and change negative thought patterns and beliefs to improve emotions and behavior"
+    },
+    {
+      "id": "maladaptive_thinking",
+      "front": "Maladaptive Thinking",
+      "back": "Negative, irrational thought patterns that fuel distress, like perfectionism; therapy targets them"
+    },
+    {
+      "id": "cognitive_restructuring",
+      "front": "Cognitive Restructuring",
+      "back": "Challenging negative thoughts with evidence and replacing them with realistic ones"
+    },
+    {
+      "id": "cognitive_triad",
+      "front": "Cognitive Triad",
+      "back": "Beck’s pattern of negative thoughts about self, world, and future that sustains depression"
+    },
+    {
+      "id": "applied_behavior_analysis_aba",
+      "front": "Applied Behavior Analysis (ABA)",
+      "back": "Uses conditioning and reinforcement to improve specific behaviors; common for autism"
+    },
+    {
+      "id": "exposure_therapy",
+      "front": "Exposure Therapy",
+      "back": "Gradually, repeatedly facing feared objects or situations in a safe setting to reduce anxiety"
+    },
+    {
+      "id": "systematic_desensitization",
+      "front": "Systematic Desensitization",
+      "back": "Pairing relaxation with step-by-step exposure up a fear hierarchy"
+    },
+    {
+      "id": "aversion_therapy",
+      "front": "Aversion Therapy",
+      "back": "Pairing an unwanted behavior with something unpleasant, like a bitter taste with smoking"
+    },
+    {
+      "id": "token_economy",
+      "front": "Token Economy",
+      "back": "Earning tokens for desired behaviors, exchanged later for rewards or privileges"
+    },
+    {
+      "id": "biofeedback",
+      "front": "Biofeedback",
+      "back": "Using electronic readouts of body states like heart rate to learn to control them"
+    },
+    {
+      "id": "cognitive_behavioral_therapy_cbt",
+      "front": "Cognitive-Behavioral Therapy (CBT)",
+      "back": "Changes dysfunctional thoughts and behaviors together; used for depression, anxiety, PTSD, OCD"
+    },
+    {
+      "id": "dialectical_behavior_therapy_dbt",
+      "front": "Dialectical Behavior Therapy (DBT)",
+      "back": "CBT teaching mindfulness, distress tolerance, emotion regulation, interpersonal skills; used for borderline"
+    },
+    {
+      "id": "rational_emotive_behavior_therapy_rebt",
+      "front": "Rational-Emotive Behavior Therapy (REBT)",
+      "back": "CBT that challenges irrational beliefs, like “I must be perfect,” to reduce distress"
+    },
+    {
+      "id": "hypnosis",
+      "front": "Hypnosis",
+      "back": "Relaxed, focused state that eases pain and anxiety but can’t recover accurate memories"
+    },
+    {
+      "id": "psychosurgery",
+      "front": "Psychosurgery",
+      "back": "Surgically altering brain tissue to treat severe disorders; a last resort"
+    },
+    {
+      "id": "lobotomy",
+      "front": "Lobotomy",
+      "back": "Severing prefrontal cortex connections; once used for severe disorders, now abandoned"
+    },
+    {
+      "id": "lesioning",
+      "front": "Lesioning",
+      "back": "Deliberately destroying small, targeted brain areas, like seizure focal points in epilepsy"
+    },
+    {
+      "id": "deep_brain_stimulation_dbs",
+      "front": "Deep Brain Stimulation (DBS)",
+      "back": "Implanted electrodes send electrical pulses; used for severe, treatment-resistant OCD"
+    },
+    {
+      "id": "transcranial_magnetic_stimulation_tms",
+      "front": "Transcranial Magnetic Stimulation (TMS)",
+      "back": "Non-invasive magnetic pulses stimulate brain cells; mainly used for depression"
+    },
+    {
+      "id": "electroconvulsive_therapy_ect",
+      "front": "Electroconvulsive Therapy (ECT)",
+      "back": "Brief electric current induces a seizure under anesthesia; for severe, treatment-resistant depression"
+    }
+  ]
+}

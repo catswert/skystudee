@@ -11,7 +11,7 @@ decks, organization, settings, and learning evidence between devices. Open-card/
 position remains device-local. See [Firebase behavior and limits](docs/FIREBASE.md).
 A curated Deck Shop has been discussed but has no current tab, catalog, install, or
 publishing implementation. Bundled study material now includes AP Psychology Unit 1
-Brain and Sensation/States decks plus Unit 2 Part 1 (Perception, Cognition, Memory & Intelligence), Unit 3 (Development and Learning; Learning), Unit 4 (Social Psychology; Motivation, Emotion & Personality), and Unit 5 (Physical Health; Mental Health), alongside Research Methods, plus two English poetry decks (movements and poets; poems). The old German fallback deck was retired in schema 15.
+Brain and Sensation/States decks plus Unit 2 Part 1 (Perception, Cognition, Memory & Intelligence), Unit 3 (Development and Learning; Learning), Unit 4 (Social Psychology; Motivation, Emotion & Personality), and Unit 5 (Physical Health; Mental Health split into Disorders, Treatments and Medications), alongside Research Methods. The English poetry decks were removed in schema 19. The old German fallback deck was retired in schema 15.
 
 ## Start here
 
