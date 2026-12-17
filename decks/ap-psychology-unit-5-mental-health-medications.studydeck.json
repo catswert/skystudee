@@ -10,152 +10,67 @@
     {
       "id": "psychotropic_medication_therapy",
       "front": "Psychotropic Medication Therapy",
-      "back": "Treating disorders with medications that change brain chemistry, often alongside therapy"
+      "back": "Treating disorders with drugs that change brain chemistry, usually alongside therapy"
     },
     {
-      "id": "psychoactive_medications",
-      "front": "Psychoactive Medications",
-      "back": "Drugs affecting brain chemistry, used to relieve symptoms of mental disorders"
+      "id": "reuptake_inhibitor",
+      "front": "Reuptake Inhibitor",
+      "back": "Blocks a neuron from reabsorbing a neurotransmitter, so more stays in the synapse"
     },
     {
       "id": "antidepressants",
       "front": "Antidepressants",
-      "back": "Drugs that raise serotonin and norepinephrine levels to treat depression"
+      "back": "Raise serotonin and/or norepinephrine; used for depression and many anxiety disorders"
     },
     {
       "id": "ssris_selective_serotonin_reuptake_inhibitors",
       "front": "SSRIs (Selective Serotonin Reuptake Inhibitors)",
-      "back": "Common antidepressants raising serotonin by blocking its reuptake, like Prozac and Zoloft"
-    },
-    {
-      "id": "fluoxetine_prozac",
-      "front": "Fluoxetine (Prozac)",
-      "back": "SSRI for depression and OCD; raises serotonin, well tolerated, fewer side effects"
-    },
-    {
-      "id": "sertraline_zoloft",
-      "front": "Sertraline (Zoloft)",
-      "back": "SSRI for depression and anxiety disorders; often used for PTSD and social anxiety"
-    },
-    {
-      "id": "citalopram_celexa",
-      "front": "Citalopram (Celexa)",
-      "back": "SSRI that raises serotonin; used for mild to moderate depression"
-    },
-    {
-      "id": "escitalopram_lexapro",
-      "front": "Escitalopram (Lexapro)",
-      "back": "SSRI for depression and anxiety disorders; raises serotonin with fewer side effects"
-    },
-    {
-      "id": "snris_serotonin_norepinephrine_reuptake_inhibitors",
-      "front": "SNRIs (Serotonin-Norepinephrine Reuptake Inhibitors)",
-      "back": "Antidepressants that raise both serotonin and norepinephrine, like Venlafaxine (Effexor)"
-    },
-    {
-      "id": "venlafaxine_effexor",
-      "front": "Venlafaxine (Effexor)",
-      "back": "SNRI for depression and anxiety disorders; effective for severe depression"
-    },
-    {
-      "id": "ndris_norepinephrine_dopamine_reuptake_inhibitors",
-      "front": "NDRIs (Norepinephrine-Dopamine Reuptake Inhibitors)",
-      "back": "Antidepressants that raise norepinephrine and dopamine, like Bupropion (Wellbutrin)"
-    },
-    {
-      "id": "bupropion_wellbutrin",
-      "front": "Bupropion (Wellbutrin)",
-      "back": "NDRI for depression and seasonal affective disorder; fewer sexual side effects"
+      "back": "Block serotonin reuptake; first choice for depression, anxiety, OCD, PTSD, bulimia, like Prozac"
     },
     {
       "id": "lithium",
       "front": "Lithium",
-      "back": "Mood stabilizer for bipolar disorder that reduces manic and depressive episodes"
+      "back": "Mood stabilizer for bipolar disorder; evens out manic and depressive swings; needs blood tests"
     },
     {
       "id": "antianxiety_drugs",
       "front": "Antianxiety Drugs",
-      "back": "Drugs that calm excessive anxiety by acting on brain neurotransmitters"
+      "back": "Calm anxiety; main types are benzodiazepines (fast-acting) and buspirone (long-term)"
     },
     {
       "id": "benzodiazepines",
       "front": "Benzodiazepines",
-      "back": "Fast-acting antianxiety drugs boosting GABA, like Xanax; can be habit-forming"
-    },
-    {
-      "id": "alprazolam_xanax",
-      "front": "Alprazolam (Xanax)",
-      "back": "Benzodiazepine for anxiety and panic attacks; quick relief, habit-forming, short-term use"
-    },
-    {
-      "id": "diazepam_valium",
-      "front": "Diazepam (Valium)",
-      "back": "Long-acting benzodiazepine for anxiety and muscle spasms; potential for dependency"
-    },
-    {
-      "id": "lorazepam_ativan",
-      "front": "Lorazepam (Ativan)",
-      "back": "Short-to-medium-acting benzodiazepine for anxiety and insomnia; used for acute anxiety episodes"
-    },
-    {
-      "id": "clonazepam_klonopin",
-      "front": "Clonazepam (Klonopin)",
-      "back": "Long-acting benzodiazepine for panic disorder, seizure disorders, and chronic anxiety"
-    },
-    {
-      "id": "azapirones",
-      "front": "Azapirones",
-      "back": "Non-sedating antianxiety drugs with slower onset and less dependency; for long-term GAD"
+      "back": "Boost GABA for fast anxiety and panic relief, like alprazolam (Xanax); habit-forming"
     },
     {
       "id": "buspirone_azapirone",
       "front": "Buspirone (Buspar)",
-      "back": "Azapirone for generalized anxiety disorder; non-sedating, slower onset, less dependency risk"
+      "back": "Antianxiety drug for long-term GAD; slower to work, non-sedating, low dependency risk"
     },
     {
       "id": "antipsychotic_medications",
       "front": "Antipsychotic Medications",
-      "back": "Drugs that reduce delusions, hallucinations, and disorganized thinking, often by blocking dopamine"
+      "back": "Block dopamine receptors to reduce hallucinations and delusions; used for schizophrenia"
     },
     {
       "id": "typical_antipsychotics",
       "front": "Typical Antipsychotics",
-      "back": "Older, first-generation antipsychotics like Haldol; treat positive symptoms, more motor side effects"
+      "back": "Older antipsychotics like Haldol; mainly reduce positive symptoms; higher tardive dyskinesia risk"
     },
     {
       "id": "atypical_antipsychotics",
       "front": "Atypical Antipsychotics",
-      "back": "Newer, second-generation antipsychotics; treat positive and negative symptoms, fewer motor side effects"
-    },
-    {
-      "id": "haloperidol_haldol",
-      "front": "Haloperidol (Haldol)",
-      "back": "Typical antipsychotic for schizophrenia and acute psychosis; higher risk of motor side effects"
-    },
-    {
-      "id": "risperidone_risperdal",
-      "front": "Risperidone (Risperdal)",
-      "back": "Atypical antipsychotic for schizophrenia, bipolar disorder, and irritability in autism"
-    },
-    {
-      "id": "olanzapine_zyprexa",
-      "front": "Olanzapine (Zyprexa)",
-      "back": "Atypical antipsychotic for schizophrenia and bipolar; can cause weight gain, metabolic issues"
-    },
-    {
-      "id": "quetiapine_seroquel",
-      "front": "Quetiapine (Seroquel)",
-      "back": "Sedating atypical antipsychotic for schizophrenia and bipolar; also used for sleep, anxiety"
-    },
-    {
-      "id": "aripiprazole_abilify",
-      "front": "Aripiprazole (Abilify)",
-      "back": "Atypical antipsychotic and partial dopamine agonist; also an add-on for depression"
+      "back": "Newer antipsychotics like Risperdal; also help negative symptoms, fewer movement side effects"
     },
     {
       "id": "tardive_dyskinesia",
       "front": "Tardive Dyskinesia",
       "back": "Involuntary facial and limb movements from long-term antipsychotic use"
+    },
+    {
+      "id": "stimulants_for_adhd",
+      "front": "Stimulants (for ADHD)",
+      "back": "Raise dopamine and norepinephrine to improve focus in ADHD, like Ritalin"
     }
   ]
 }

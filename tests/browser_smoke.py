@@ -281,7 +281,7 @@ def run(source: str, baseline: str | None) -> dict:
             decks.every((d, i) => i === 0 || Number(d.order) > Number(decks[i - 1].order));
         }"""
         check('Unit 5 is Physical Health, then Mental Health Disorders, Treatments, Medications', page.evaluate(unit5_order) and
-              page.evaluate("UNIT5_DECKS.map(([id]) => appState.decks[id].cards.length).join()") == '35,88,40,30')
+              page.evaluate("UNIT5_DECKS.map(([id]) => appState.decks[id].cards.length).join()") == '35,88,40,13')
         check('no poetry decks or English class in a fresh profile', page.evaluate(
             "!RETIRED_POETRY_DECK_IDS.some(id => appState.decks[id]) && !appState.decks[RETIRED_MENTAL_HEALTH_DECK_ID] && !Object.values(appState.classes).some(c => c.familyId === 'english')"))
         pre_unit5 = page.evaluate("plainJson(appState)")
@@ -344,6 +344,23 @@ def run(source: str, baseline: str | None) -> dict:
               split['set'] == 'ap_psych:unit_5_mental_health_disorders,ap_psych:unit_5_physical_health')
         check('v18 poetry decks, their Poetry unit and English class are removed', not split['poetry'] and not split['english'])
         check('the user\'s own English class, unit and decks are kept', split['mine'])
+        v19 = split_page.evaluate("""() => {
+          const s = plainJson(appState);
+          const med = s.decks[MENTAL_MEDICATIONS_DECK_ID];
+          med.cards = [...RETIRED_MEDICATION_CARD_IDS.map(id => ({ id, front: id, back: 'old' })), ...med.cards.map(c => ({ ...c, back: 'old wording' })),
+                       { id: 'mine_note', front: 'My card', back: 'Mine' }];
+          s.version = 19;
+          return s;
+        }""")
+        trim_page, trim_errors = new_page(saved=v19)
+        trim = trim_page.evaluate("""() => {
+          const med = appState.decks[MENTAL_MEDICATIONS_DECK_ID];
+          return { ids: med.cards.map(c => c.id).join(), expected: [...MENTAL_MEDICATIONS_CARDS.map(c => c.id), 'mine_note'].join(),
+                   reworded: med.cards.find(c => c.id === 'lithium').back === MENTAL_MEDICATIONS_CARDS.find(c => c.id === 'lithium').back,
+                   kept: med.facts['lithium|back'].directCorrect };
+        }""")
+        check('v19 Medications deck trims to the FRQ set, keeping progress and the user\'s own card', not trim_errors and
+              trim['ids'] == trim['expected'] and trim['reworded'] and trim['kept'] == 1)
         split_page.evaluate("delete appState.decks[MENTAL_MEDICATIONS_DECK_ID];persistState({includeSession:false})")
         after_split = split_page.evaluate('JSON.parse(localStorage.getItem(STORAGE_KEY))')
         after_split_page, after_split_errors = new_page(saved=after_split)

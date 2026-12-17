@@ -17,9 +17,9 @@ DECKS = {
                                 ("Eclectic Approach", "Systematic Desensitization", "Nonmaleficence",
                                  "Electroconvulsive Therapy (ECT)", "Transference")),
     "MENTAL_MEDICATIONS_CARDS": ("ap-psychology-unit-5-mental-health-medications.studydeck.json",
-                                 "ap_psych:unit_5_mental_health_medications", 30,
-                                 ("Lithium", "Fluoxetine (Prozac)", "Bupropion (Wellbutrin)", "Alprazolam (Xanax)",
-                                  "Haloperidol (Haldol)", "Tardive Dyskinesia")),
+                                 "ap_psych:unit_5_mental_health_medications", 13,
+                                 ("Lithium", "Reuptake Inhibitor", "Benzodiazepines", "Atypical Antipsychotics",
+                                  "Tardive Dyskinesia", "Stimulants (for ADHD)")),
 }
 
 
@@ -47,9 +47,10 @@ class Unit5DeckTests(unittest.TestCase):
                     self.assertFalse(all_ids & {c["id"] for c in cards}, "a card ID is in two Mental Health decks")
                     all_ids |= {c["id"] for c in cards}
 
-    def test_schema_19_splits_mental_health_and_retires_poetry(self):
+    def test_schema_19_20_upgrades(self):
         s = (ROOT / "src/skystudee.html").read_text()
-        self.assertIn("const APP_VERSION = 19;", s)
+        self.assertIn("const APP_VERSION = 20;", s)
+        self.assertIn("trimMedicationsDeckForUpgrade(target, saved.version);", s)
         self.assertIn('const RETIRED_MENTAL_HEALTH_DECK_ID = "ap_psych:unit_5_mental_health";', s)
         self.assertIn('const RETIRED_POETRY_DECK_IDS = ["english:poetry_movements", "english:poetry_poems"];', s)
         for call in ("seedUnit5DecksForUpgrade(target, saved.version);",

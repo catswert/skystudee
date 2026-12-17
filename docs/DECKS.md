@@ -67,7 +67,7 @@ contains private complete appState. Never publish a backup as educational conten
 | Unit 5 — AP Psychology — Physical Health | `ap_psych:unit_5_physical_health` | AP Psychology / Unit 5 | 35 cards: stress, GAS, coping, positive psychology, virtues; pre-v18 upgrade seed; removable |
 | Unit 5 — AP Psychology — Mental Health — Disorders | `ap_psych:unit_5_mental_health_disorders` | AP Psychology / Unit 5 | 88 cards: diagnosis, perspectives and models, every AP disorder category; pre-v18 seed, v19 split; removable |
 | Unit 5 — AP Psychology — Mental Health — Treatments | `ap_psych:unit_5_mental_health_treatments` | AP Psychology / Unit 5 | 40 cards: treatment context, ethics, psychological therapies, brain stimulation and surgery; pre-v18 seed, v19 split; removable |
-| Unit 5 — AP Psychology — Mental Health — Medications | `ap_psych:unit_5_mental_health_medications` | AP Psychology / Unit 5 | 30 cards: drug classes and the specific drugs in the slide tables; pre-v18 seed, v19 split; removable |
+| Unit 5 — AP Psychology — Mental Health — Medications | `ap_psych:unit_5_mental_health_medications` | AP Psychology / Unit 5 | 13 cards: drug classes, what each treats and how, one example each; pre-v18 seed, v19 split, v20 trim; removable |
 
 The German deck (`builtin:german-perfect:v1`, formerly a forced, undeletable fallback) was
 retired in schema 15. `ensureLibraryDecks` strips that ID on every load, restore, save and cloud
