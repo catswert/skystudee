@@ -186,6 +186,11 @@ compact header and a bottom-sheet Options panel; on desktop the same `#studySett
 dropdown under the Options button (both via the `mobile-open` class; Escape closes it). Keep the
 desktop layout unchanged when repairing phone-only problems.
 
+List tab: `#listPageBtn` shows `#listView`, a read-only page listing every card of the ticked
+decks as "term — answer" rows in Library order, so find-in-page works across decks. It shares the
+class/unit/deck checkbox tree with the combine-decks picker (`renderDeckCheckboxTree`) and keeps the
+choice in `skystudee_list_decks_v1` (this device only). It never touches the study session.
+
 Theme: a small head script sets `<html data-theme>` before first paint from
 `skystudee_theme_v1` (this device only) or, when nothing is saved, the system color scheme, and
 keeps `<meta name="theme-color">` in step. The `#themeToggle` switch in the header's top-right

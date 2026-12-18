@@ -1037,6 +1037,19 @@
       padding: 4px 0 12px;
       border-bottom: 1px solid var(--line);
     }
+    /* LIST: dense reading rows; the term is bold so a find-in-page hit is easy to place. */
+    .list-view { padding-top: 6px; padding-bottom: 32px; max-width: 920px; }
+    .list-picker { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--stock); margin: 0 0 22px; }
+    .list-picker > summary { cursor: pointer; padding: 10px 14px; font-weight: 650; }
+    .list-picker-tree { padding: 0 10px 10px; max-height: 55vh; }
+    .list-deck { margin: 0 0 26px; }
+    .list-deck h3 { font-family: var(--font-hand); font-size: 1.3rem; }
+    .list-deck-meta { margin: 4px 0 8px; color: var(--pencil); font-size: .875rem; }
+    .list-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .list-row { padding: 7px 2px; border-bottom: 1px solid var(--line); line-height: 1.45; overflow-wrap: anywhere; }
+    .list-term { font-weight: 700; }
+    .list-empty { color: var(--pencil); }
+
     .study-set-summary b { font-size: 1rem; }
     .study-set-summary span { color: var(--pencil); font-size: .875rem; }
     .study-set-tree { overflow: auto; min-height: 0; padding: 8px 2px 14px 0; }
@@ -1259,7 +1272,7 @@
         height: calc(62px + env(safe-area-inset-bottom));
         padding: 0 max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left));
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 0;
         align-items: stretch;
         background: var(--stock);
@@ -1495,6 +1508,7 @@
       <nav class="page-nav" aria-label="Primary navigation">
         <button id="decksPageBtn" class="page-nav-btn" type="button">Library</button>
         <button id="studyPageBtn" class="page-nav-btn active" type="button">Study</button>
+        <button id="listPageBtn" class="page-nav-btn" type="button">List</button>
         <button id="statsTab" class="page-nav-btn" type="button">Statistics</button>
       </nav>
 
@@ -1632,6 +1646,19 @@
     </section>
 
   <!-- STATISTICS: verify source-deck versus combined-session labels when adding metrics. -->
+    <!-- LIST: the chosen decks' cards as plain "term — answer" rows on one page, for find-in-page. -->
+    <section id="listView" class="list-view page-view">
+      <div class="stats-header">
+        <h2>List</h2>
+        <p id="listSummary" class="stats-deck-name"></p>
+      </div>
+      <details id="listPicker" class="list-picker">
+        <summary id="listPickerSummary">Choose decks</summary>
+        <div id="listPickerTree" class="study-set-tree list-picker-tree"></div>
+      </details>
+      <div id="listBody" class="list-body"></div>
+    </section>
+
     <section id="statsView" class="stats-view page-view">
       <div class="stats-header">
         <h2>Statistics</h2>
@@ -2825,6 +2852,15 @@
     const memoryTab = document.getElementById("memoryTab");
     const coldTab = document.getElementById("coldTab");
     const statsTab = document.getElementById("statsTab");
+    const listPageBtn = document.getElementById("listPageBtn");
+    const listView = document.getElementById("listView");
+    const listPicker = document.getElementById("listPicker");
+    const listPickerSummary = document.getElementById("listPickerSummary");
+    const listPickerTree = document.getElementById("listPickerTree");
+    const listSummary = document.getElementById("listSummary");
+    const listBody = document.getElementById("listBody");
+    const LIST_STORAGE_KEY = "skystudee_list_decks_v1";
+    let listDeckIds = null;
     const decksPageBtn = document.getElementById("decksPageBtn");
 
     const deckSelect = document.getElementById("deckSelect");
@@ -6013,11 +6049,13 @@
       studyPageBtn.classList.toggle("active", view === "study");
       statsTab.classList.toggle("active", view === "stats");
       decksPageBtn.classList.toggle("active", view === "decks");
+      listPageBtn.classList.toggle("active", view === "list");
 
       studyShell.classList.toggle("hidden", view !== "study");
       studyShell.classList.toggle("show", view === "study");
       statsView.classList.toggle("show", view === "stats");
       decksView.classList.toggle("show", view === "decks");
+      listView.classList.toggle("show", view === "list");
     }
 
     /**
@@ -6260,6 +6298,7 @@
       studyShell.classList.add("hidden");
       studyShell.classList.remove("show");
       decksView.classList.remove("show");
+      listView.classList.remove("show");
       statsView.classList.add("show");
       updateTabs();
       updateStats();
@@ -6274,6 +6313,7 @@
       closeMobileOptions();
       view = "study";
       statsView.classList.remove("show");
+      listView.classList.remove("show");
       decksView.classList.remove("show");
       studyShell.classList.remove("hidden");
       studyShell.classList.add("show");
@@ -6294,6 +6334,7 @@
       closeMobileOptions();
       view = "decks";
       statsView.classList.remove("show");
+      listView.classList.remove("show");
       studyShell.classList.add("hidden");
       studyShell.classList.remove("show");
       decksView.classList.add("show");
@@ -6336,6 +6377,7 @@
       clearSessionState();
       view = "study";
       statsView.classList.remove("show");
+      listView.classList.remove("show");
       decksView.classList.remove("show");
       studyShell.classList.remove("hidden");
       studyShell.classList.add("show");
@@ -6384,6 +6426,7 @@
       summaryView.classList.remove("show");
       studyView.classList.remove("hidden");
       statsView.classList.remove("show");
+      listView.classList.remove("show");
       decksView.classList.remove("show");
       studyShell.classList.remove("hidden");
       studyShell.classList.add("show");
@@ -7653,15 +7696,17 @@ I will upload the topic soon, confirm your understanding`;
     }
 
     /**
-     * Render class/unit/deck checkboxes, indeterminate parents and selected card/fact totals. Only
-     * classes containing real decks are shown; Start is disabled for an empty choice.
+     * Fill container with the class > unit > deck checkbox tree in Library order, checking the IDs
+     * in selected and marking partly chosen parents indeterminate. onToggle(ids, checked) applies a
+     * change (and rerenders); idPrefix keeps checkbox IDs unique per picker.
      */
-    function renderStudySetPicker() {
-      studySetTree.innerHTML = "";
+    function renderDeckCheckboxTree(container, selected, onToggle, idPrefix) {
+      container.innerHTML = "";
       const used = usedClassIds();
       const classes = Object.values(appState.classes).filter(cls => used.has(cls.id)).sort(classSort);
       if (!classes.length) {
-        studySetTree.innerHTML = '<div class="study-set-empty">Import or create a deck first.</div>';
+        container.innerHTML = '<div class="study-set-empty">Import or create a deck first.</div>';
+        return;
       }
 
       for (const cls of classes) {
@@ -7674,11 +7719,11 @@ I will upload the topic soon, confirm your understanding`;
         classRow.className = "study-set-row study-set-class-row";
         const classBox = document.createElement("input");
         classBox.type = "checkbox";
-        classBox.id = `study-class-${cls.id}`;
-        const classSelected = classDeckIds.filter(id => pendingStudySetIds.has(id)).length;
+        classBox.id = `${idPrefix}-class-${cls.id}`;
+        const classSelected = classDeckIds.filter(id => selected.has(id)).length;
         classBox.checked = classSelected === classDeckIds.length;
         classBox.indeterminate = classSelected > 0 && classSelected < classDeckIds.length;
-        classBox.addEventListener("change", () => setPendingStudyDecks(classDeckIds, classBox.checked));
+        classBox.addEventListener("change", () => onToggle(classDeckIds, classBox.checked));
         const classLabel = document.createElement("label");
         classLabel.htmlFor = classBox.id;
         classLabel.innerHTML = `${escapeHtml(cls.name)} <span class="study-set-family">${escapeHtml(familyName(cls.familyId))}</span>`;
@@ -7699,12 +7744,12 @@ I will upload the topic soon, confirm your understanding`;
           const unitBox = document.createElement("input");
           unitBox.type = "checkbox";
           const unitToken = bucket.unit?.id || `needs-${cls.id}`;
-          unitBox.id = `study-unit-${unitToken}`;
+          unitBox.id = `${idPrefix}-unit-${unitToken}`;
           const unitIds = bucket.decks.map(deck => deck.id);
-          const unitSelected = unitIds.filter(id => pendingStudySetIds.has(id)).length;
+          const unitSelected = unitIds.filter(id => selected.has(id)).length;
           unitBox.checked = unitSelected === unitIds.length;
           unitBox.indeterminate = unitSelected > 0 && unitSelected < unitIds.length;
-          unitBox.addEventListener("change", () => setPendingStudyDecks(unitIds, unitBox.checked));
+          unitBox.addEventListener("change", () => onToggle(unitIds, unitBox.checked));
           const unitLabel = document.createElement("label");
           unitLabel.htmlFor = unitBox.id;
           unitLabel.textContent = bucket.unit?.name || "Needs unit";
@@ -7715,12 +7760,12 @@ I will upload the topic soon, confirm your understanding`;
           deckWrap.className = "study-set-decks";
           for (const deck of bucket.decks) {
             const row = document.createElement("div");
-            row.className = `study-set-row study-set-deck-row${pendingStudySetIds.has(deck.id) ? " checked" : ""}`;
+            row.className = `study-set-row study-set-deck-row${selected.has(deck.id) ? " checked" : ""}`;
             const box = document.createElement("input");
             box.type = "checkbox";
-            box.id = `study-deck-${deck.id}`;
-            box.checked = pendingStudySetIds.has(deck.id);
-            box.addEventListener("change", () => setPendingStudyDecks([deck.id], box.checked));
+            box.id = `${idPrefix}-deck-${deck.id}`;
+            box.checked = selected.has(deck.id);
+            box.addEventListener("change", () => onToggle([deck.id], box.checked));
             const label = document.createElement("label");
             label.htmlFor = box.id;
             label.textContent = `${displayDeckName(deck)} (${deck.cards.length} cards)`;
@@ -7730,8 +7775,98 @@ I will upload the topic soon, confirm your understanding`;
           unitWrap.appendChild(deckWrap);
           group.appendChild(unitWrap);
         }
-        studySetTree.appendChild(group);
+        container.appendChild(group);
       }
+
+    }
+
+    /** Return the List tab's saved deck choice for this device, defaulting to the current deck. */
+    function loadListSelection() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(LIST_STORAGE_KEY) || "null"); } catch (error) {}
+      const ids = Array.isArray(saved) ? saved : [activeDeckId];
+      return new Set(ids.filter(id => appState.decks[id]));
+    }
+
+    /** Add or remove decks from the List tab, remember the choice on this device, and redraw. */
+    function setListDecks(ids, checked) {
+      for (const id of ids) {
+        if (checked) listDeckIds.add(id);
+        else listDeckIds.delete(id);
+      }
+      try { localStorage.setItem(LIST_STORAGE_KEY, JSON.stringify([...listDeckIds])); } catch (error) {}
+      renderListView();
+    }
+
+    /**
+     * Render the List tab: the deck picker, then each chosen deck (Library order) with every card
+     * as one "term — answer" row, all on one page so find-in-page covers it. Read-only.
+     */
+    function renderListView() {
+      if (!listDeckIds) listDeckIds = loadListSelection();
+      for (const id of [...listDeckIds]) if (!appState.decks[id]) listDeckIds.delete(id);
+      renderDeckCheckboxTree(listPickerTree, listDeckIds, setListDecks, "list");
+      const decks = orderedStudySetDecks().filter(deck => listDeckIds.has(deck.id));
+      const cardCount = decks.reduce((sum, deck) => sum + deck.cards.length, 0);
+      listPickerSummary.textContent = decks.length
+        ? `Choose decks (${decks.length} chosen)`
+        : "Choose decks";
+      listSummary.textContent = decks.length ? `${cardCount} cards. Use find in page to jump to a term.` : "";
+      listBody.innerHTML = "";
+      if (!decks.length) {
+        listPicker.open = true;
+        listBody.innerHTML = '<p class="list-empty">Tick the decks you want listed.</p>';
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      for (const deck of decks) {
+        const section = document.createElement("section");
+        section.className = "list-deck";
+        const title = document.createElement("h3");
+        title.textContent = displayDeckName(deck);
+        const meta = document.createElement("p");
+        meta.className = "list-deck-meta";
+        const place = [appState.classes[deck.classId]?.name, appState.units[deck.unitId]?.name].filter(Boolean).join(" / ");
+        meta.textContent = `${place ? `${place}, ` : ""}${deck.cards.length} card${deck.cards.length === 1 ? "" : "s"}`;
+        const rows = document.createElement("ul");
+        rows.className = "list-rows";
+        for (const card of deck.cards) {
+          const row = document.createElement("li");
+          row.className = "list-row";
+          const term = document.createElement("span");
+          term.className = "list-term";
+          term.textContent = String(card.front ?? "");
+          const answer = document.createElement("span");
+          answer.className = "list-answer";
+          answer.textContent = String(card.back ?? "");
+          row.append(term, " — ", answer);
+          rows.appendChild(row);
+        }
+        section.append(title, meta, rows);
+        fragment.appendChild(section);
+      }
+      listBody.appendChild(fragment);
+    }
+
+    /** Show the List tab without touching the study session. */
+    function showListView() {
+      closeMobileOptions();
+      view = "list";
+      studyShell.classList.add("hidden");
+      studyShell.classList.remove("show");
+      statsView.classList.remove("show");
+      decksView.classList.remove("show");
+      listView.classList.add("show");
+      updateTabs();
+      renderListView();
+    }
+
+    /**
+     * Render class/unit/deck checkboxes, indeterminate parents and selected card/fact totals. Only
+     * classes containing real decks are shown; Start is disabled for an empty choice.
+     */
+    function renderStudySetPicker() {
+      renderDeckCheckboxTree(studySetTree, pendingStudySetIds, setPendingStudyDecks, "study");
 
       const selectedDecks = orderedStudySetDecks().filter(deck => pendingStudySetIds.has(deck.id));
       const cardCount = selectedDecks.reduce((sum, deck) => sum + deck.cards.length, 0);
@@ -7786,6 +7921,7 @@ I will upload the topic soon, confirm your understanding`;
       closeMobileOptions();
       view = "study";
       statsView.classList.remove("show");
+      listView.classList.remove("show");
       decksView.classList.remove("show");
       studyShell.classList.remove("hidden");
       studyShell.classList.add("show");
@@ -8188,6 +8324,7 @@ I will upload the topic soon, confirm your understanding`;
         if (currentFact) renderCurrentFact({ forceImmediate: displayedFactId === null });
         updateStats();
         if (view === "decks") renderDeckManager();
+        if (view === "list") renderListView();
       }
     }
 
@@ -8931,6 +9068,7 @@ I will upload the topic soon, confirm your understanding`;
         if (currentFact) renderCurrentFact({ forceImmediate: displayedFactId === null });
         updateStats();
         if (view === "decks") renderDeckManager();
+        if (view === "list") renderListView();
       } finally {
         firebaseSyncApplying = false;
       }
@@ -9602,6 +9740,11 @@ I will upload the topic soon, confirm your understanding`;
     statsTab.addEventListener("click", () => {
       if (isTransitioning) return;
       showStatsView();
+    });
+
+    listPageBtn.addEventListener("click", () => {
+      if (isTransitioning) return;
+      showListView();
     });
 
     decksPageBtn.addEventListener("click", () => {

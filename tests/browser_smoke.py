@@ -582,6 +582,39 @@ def run(source: str, baseline: str | None) -> dict:
         page.evaluate("__cloud.failWrite=null")
         check('no uncaught app errors in smoke scenarios',not errors)
 
+        # List tab: chosen decks' cards as plain "term — answer" rows, choice remembered per device.
+        listed, listed_errors = new_page()
+        listed.locator('#listPageBtn').click()
+        first = listed.evaluate("""() => ({
+          view: document.body.dataset.view, shown: listView.classList.contains('show'),
+          active: listPageBtn.classList.contains('active'), study: studyShell.classList.contains('hidden'),
+          rows: document.querySelectorAll('#listBody .list-row').length, expected: activeDeck().cards.length,
+          text: document.querySelector('#listBody .list-row')?.textContent,
+          card: activeDeck().cards[0]
+        })""")
+        check('List tab opens on its own page with the current deck listed', first['view'] == 'list' and first['shown'] and first['active'] and
+              first['study'] and first['rows'] == first['expected'] > 0 and first['text'] == f"{first['card']['front']} — {first['card']['back']}")
+        unit5_box = listed.evaluate("`list-unit-${appState.decks[PHYSICAL_HEALTH_DECK_ID].unitId}`")
+        check('deck picker starts collapsed when decks are already chosen', not listed.evaluate('listPicker.open'))
+        listed.locator('#listPickerSummary').click()
+        listed.locator(f'[id="{unit5_box}"]').check()
+        picked = listed.evaluate("""() => ({
+          rows: document.querySelectorAll('#listBody .list-row').length,
+          expected: [...listDeckIds].reduce((n, id) => n + appState.decks[id].cards.length, 0),
+          unit5: UNIT5_DECKS.every(([id]) => listDeckIds.has(id)), decks: document.querySelectorAll('#listBody .list-deck').length,
+          saved: JSON.parse(localStorage.getItem(LIST_STORAGE_KEY)).length, hasTerm: listBody.textContent.includes('Tardive Dyskinesia — ')
+        })""")
+        check('ticking a unit lists all its decks and saves the choice', picked['unit5'] and picked['rows'] == picked['expected'] and
+              picked['decks'] == 5 and picked['saved'] == 5 and picked['hasTerm'])
+        saved_list = listed.evaluate('localStorage.getItem(LIST_STORAGE_KEY)')
+        relisted, relisted_errors = new_page(store={'skystudee_list_decks_v1': saved_list})
+        relisted.locator('#listPageBtn').click()
+        check('List choice is remembered on reload', relisted.evaluate("document.querySelectorAll('#listBody .list-deck').length") == 5)
+        listed.locator('#studyPageBtn').click()
+        check('leaving List hides it and restores the study page', listed.evaluate(
+            "!listView.classList.contains('show') && !studyShell.classList.contains('hidden') && document.body.dataset.view === 'study'"))
+        check('List scenarios raise no errors', not (listed_errors or relisted_errors))
+
         # Theme switch: system default until used, then the saved per-device choice wins.
         themed, themed_errors = new_page()
         theme_state = "[document.documentElement.dataset.theme, themeToggle.getAttribute('aria-checked'), localStorage.getItem(THEME_STORAGE_KEY), document.getElementById('themeColorMeta').content]"
